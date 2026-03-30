@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant 2026 - Système de Gestion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>Hotelin-tsika</h1>
+                </div>
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-tab="home">
+                        <i class="fas fa-home"></i>
+                        Accueil
+                    </button>
+                    <button class="nav-tab" data-tab="menu">
+                        <i class="fas fa-utensils"></i>
+                        Menu
+                    </button>
+                    <button class="nav-tab" data-tab="reservations">
+                        <i class="fas fa-calendar"></i>
+                        Réservations
+                    </button>
+                    <button class="nav-tab" data-tab="orders">
+                        <i class="fas fa-shopping-cart"></i>
+                        Commandes
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </button>
+                    <button class="nav-tab" data-tab="payment">
+                        <i class="fas fa-cash-register"></i>
+                        Paiement
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="tab-content active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Restaurant Hôtel" />
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Features Section -->
+                <div class="features-section">
+                    <h2>Fonctionnalités Principales</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Gestion des Réservations</h3>
+                            <p>Réservation de chambres, salles de conférence et restaurants en temps réel</p>
+                            <ul class="feature-list">
+                                <li>Calendrier interactif</li>
+                                <li>Notifications automatiques</li>
+                                <li>Gestion des disponibilités</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h3>Restaurant & Bar</h3>
+                            <p>Gestion complète des services alimentaires de l'hôtel</p>
+                            <ul class="feature-list">
+                                <li>Menu digital interactif</li>
+                                <li>Commandes room service</li>
+                                <li>Gestion des stocks</li>
+                                <li>Plats du jour</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <h3>Gestion des Chambres</h3>
+                            <p>Contrôle complet de l'état des chambres et services</p>
+                            <ul class="feature-list">
+                                <li>Statut en temps réel</li>
+                                <li>Planification du nettoyage</li>
+                                <li>Maintenance préventive</li>
+                                <li>Check-in/out digital</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Gestion Clientèle</h3>
+                            <p>Base de données clients et programme de fidélité</p>
+                            <ul class="feature-list">
+                                <li>Profils clients détaillés</li>
+                                <li>Historique des séjours</li>
+                                <li>Programme de fidélité</li>
+                                <li>Feedback et avis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Tableau de Bord</h3>
+                            <p>Analyses et rapports de performance en temps réel</p>
+                            <ul class="feature-list">
+                                <li>Taux d'occupation</li>
+                                <li>Revenus par service</li>
+                                <li>Statistiques client</li>
+                                <li>Prévisions saisonnières</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-concierge-bell"></i>
+                            </div>
+                            <h3>Services Hôteliers</h3>
+                            <p>Gestion des services additionnels et commodités</p>
+                            <ul class="feature-list">
+                                <li>Spa & Wellness</li>
+                                <li>Piscine & Sports</li>
+                                <li>Navette aéroport</li>
+                                <li>Excursions locales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h2>Actions Rapides</h2>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="quickAction('new-reservation')">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Nouvelle Réservation</span>
+                        </button>
+                        <button class="action-btn" onclick="quickAction('check-in')">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Check-in Rapide</span>
+                        </button>
+                        <button class="action-btn" onclick="quickAction('room-service')">
+                            <i class="fas fa-bell"></i>
+                            <span>Room Service</span>
+                        </button>
+                        <button class="action-btn" onclick="quickAction('housekeeping')">
+                            <i class="fas fa-broom"></i>
+                            <span>Ménage Urgent</span>
+                        </button>
+                        <button class="action-btn" onclick="quickAction('maintenance')">
+                            <i class="fas fa-tools"></i>
+                            <span>Maintenance</span>
+                        </button>
+                        <button class="action-btn" onclick="quickAction('reports')">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Rapports Journaliers</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Réservations du Jour</h3>
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <p class="stat-number" id="reservation-count">0</p>
+                        <p class="stat-label">Total réservations</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Chambres Disponibles</h3>
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <p class="stat-number">45</p>
+                        <p class="stat-label">sur 60 chambres</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Taux d'Occupation</h3>
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <p class="stat-number">75%</p>
+                        <p class="stat-label">Ce mois-ci</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Revenus du Jour</h3>
+                            <i class="fas fa-euro-sign"></i>
+                        </div>
+                        <p class="stat-number" id="daily-revenue">0 Ar</p>
+                        <p class="stat-label">En cours</p>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Statistiques Avancées -->
+                <div class="dashboard-section">
+                    <div class="dashboard-grid">
+                        <!-- Plats les plus populaires -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-star"></i> Plats les Plus Populaires</h3>
+                            <div class="popular-dishes" id="popular-dishes">
+                                <!-- Dynamiquement rempli -->
+                            </div>
+                        </div>
+                        
+                        <!-- Graphique des ventes -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-chart-bar"></i> Ventes de la Semaine</h3>
+                            <div class="sales-chart" id="sales-chart">
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Lun</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="lun" style="height: 60%;"><span class="chart-value">12,500 Ar</span></div></div>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Mar</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="mar" style="height: 80%;"><span class="chart-value">18,200 Ar</span></div></div>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Mer</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="mer" style="height: 45%;"><span class="chart-value">9,800 Ar</span></div></div>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Jeu</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="jeu" style="height: 90%;"><span class="chart-value">21,500 Ar</span></div></div>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Ven</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="ven" style="height: 100%;"><span class="chart-value">25,000 Ar</span></div></div>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Sam</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="sam" style="height: 95%;"><span class="chart-value">23,800 Ar</span></div></div>
+                                </div>
+                                <div class="chart-bar-group">
+                                    <div class="chart-label">Dim</div>
+                                    <div class="chart-bar-container"><div class="chart-bar" data-day="dim" style="height: 70%;"><span class="chart-value">15,600 Ar</span></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Résumé des commandes -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-receipt"></i> Résumé des Commandes</h3>
+                            <div class="orders-summary" id="orders-summary">
+                                <div class="summary-item">
+                                    <span class="summary-label">Commandes aujourd'hui</span>
+                                    <span class="summary-value" id="orders-today">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Commandes en attente</span>
+                                    <span class="summary-value" id="orders-pending">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Commandes servies</span>
+                                    <span class="summary-value" id="orders-served">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Total ventes</span>
+                                    <span class="summary-value" id="total-sales">0 Ar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alertes Stock -->
+                        <div class="dashboard-card">
+                            <h3><i class="fas fa-info-circle"></i> Informations Système</h3>
+                            <div class="system-info" id="system-info">
+                                <p><i class="fas fa-utensils"></i> ${menuItems.length} plats disponibles</p>
+                                <p><i class="fas fa-shopping-cart"></i> ${cart.length} articles en panier</p>
+                                <p><i class="fas fa-receipt"></i> ${payments.length} paiements enregistrés</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menu Section -->
+            <section id="menu" class="tab-content">
+                <h2>Gestion du Menu</h2>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="menu-search" placeholder="Rechercher un plat ou une catégorie..." oninput="filterMenu()">
+                </div>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Menu items will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Reservations Section -->
+            <section id="reservations" class="tab-content">
+                <h2>Gestion des Réservations</h2>
+                
+                <div class="form-section">
+                    <h3>Ajouter une Nouvelle Réservation</h3>
+                    <form id="reservation-form" class="reservation-form">
+                        <div class="form-grid">
+                            <input type="text" id="customer-name" placeholder="Nom du Client" required>
+                            <input type="date" id="reservation-date" required>
+                            <input type="time" id="reservation-time" required>
+                            <input type="number" id="guest-count" placeholder="Nombre d'Invités" min="1" required>
+                            <input type="tel" id="phone-number" placeholder="Numéro de Téléphone">
+                            <select id="dish-select" required>
+                                <option value="">-- Choisir un Plat --</option>
+                                <option value="Kabaro sy henakisoa">Kabaro sy henakisoa</option>
+                                <option value="Ravitoto sy henakisoa">Ravitoto sy henakisoa</option>
+                                <option value="Gana sy akoho">Gana sy akoho</option>
+                                <option value="Mofo anana sy henabolina">Mofo anana sy henabolina</option>
+                                <option value="Tongon-tromby sy tsaramaso">Tongon-tromby sy tsaramaso</option>
+                                <option value="Henambolina">Henambolina</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Ajouter Réservation</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-section">
+                    <table class="reservations-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Date</th>
+                                <th>Heure</th>
+                                <th>Invités</th>
+                                <th>Téléphone</th>
+                                <th>Plat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservations-tbody">
+                            <!-- Reservations will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="tab-content">
+                <div class="orders-header">
+                    <h2>Gestion des Commandes</h2>
+                    <div class="cart-summary-header">
+                        <button class="view-cart-btn" onclick="showCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            Voir le Panier
+                        </button>
+                        <div class="cart-total-display">
+                            Total: <span id="cart-total">0 Ar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="placeholder-section">
+                    <p>Cliquez sur "Voir le Panier" pour gérer vos commandes</p>
+                </div>
+            </section>
+
+            <!-- Payment Section -->
+            <section id="payment" class="tab-content">
+                <h2>Système de Paiement</h2>
+                <div class="payment-grid">
+                    <!-- Liste des plats pour la caisse -->
+                    <div class="payment-menu">
+                        <h3><i class="fas fa-utensils"></i> Sélectionner les Plats</h3>
+                        <div class="payment-menu-grid" id="payment-menu-grid">
+                            <!-- Dynamiquement rempli -->
+                        </div>
+                    </div>
+                    
+                    <!-- Zone de caisse -->
+                    <div class="payment-register">
+                        <div class="payment-invoice">
+                            <h3><i class="fas fa-file-invoice"></i> Facture</h3>
+                            <div class="invoice-header">
+                                <p class="invoice-title">Hotelin-tsika</p>
+                                <p class="invoice-date" id="invoice-date"></p>
+                            </div>
+                            <div class="invoice-items" id="invoice-items">
+                                <p class="invoice-empty">Aucun article sélectionné</p>
+                            </div>
+                            <div class="invoice-summary">
+                                <div class="invoice-row invoice-total">
+                                    <span>Total:</span>
+                                    <span id="invoice-total">0 Ar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-calc">
+                            <h3><i class="fas fa-calculator"></i> Calcul du Paiement</h3>
+                            <div class="payment-inputs">
+                                <div class="payment-field">
+                                    <label>Montant reçu:</label>
+                                    <input type="number" id="amount-received" placeholder="Entrez le montant" oninput="calculateChange()">
+                                </div>
+                                <div class="payment-field">
+                                    <label>Monnaie à rendre:</label>
+                                    <div class="change-display" id="change-display">0 Ar</div>
+                                </div>
+                            </div>
+                            <div class="quick-amounts">
+                                <button onclick="setAmount(5000)">5,000 Ar</button>
+                                <button onclick="setAmount(10000)">10,000 Ar</button>
+                                <button onclick="setAmount(20000)">20,000 Ar</button>
+                                <button onclick="setAmount(50000)">50,000 Ar</button>
+                                <button onclick="setAmount(100000)">100,000 Ar</button>
+                            </div>
+                            <div class="payment-actions">
+                                <button class="pay-btn" onclick="processPayment()">
+                                    <i class="fas fa-check-circle"></i>
+                                    Encaisser
+                                </button>
+                                <button class="print-btn" onclick="generateInvoicePDF()">
+                                    <i class="fas fa-file-pdf"></i>
+                                    Facture PDF
+                                </button>
+                                <button class="clear-btn" onclick="clearInvoice()">
+                                    <i class="fas fa-redo"></i>
+                                    Annuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Historique des paiements -->
+                <div class="payment-history">
+                    <div class="payment-history-header">
+                        <h3><i class="fas fa-history"></i> Historique des Paiements</h3>
+                        <button class="export-btn" onclick="exportPaymentsToCSV()">
+                            <i class="fas fa-file-export"></i> Exporter CSV
+                        </button>
+                    </div>
+                    <table class="reservations-table">
+                        <thead>
+                            <tr>
+                                <th>N° Facture</th>
+                                <th>Date</th>
+                                <th>Articles</th>
+                                <th>Total</th>
+                                <th>Montant Reçu</th>
+                                <th>Monnaie</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments-tbody">
+                            <!-- Dynamiquement rempli -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
